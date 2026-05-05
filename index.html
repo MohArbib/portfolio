@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Mohamed Arbib</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  background:rgba(15,15,15,0.95);
+  backdrop-filter:blur(10px);
+}
+.navbar-brand{
+  font-weight:700;
+  letter-spacing:2px;
+}
+.nav-link{
+  font-weight:700;
+  text-transform:uppercase;
+  margin-left:25px;
+  position:relative;
+}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#00ffc3;
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+.nav-link:hover::after{
+  width:100%;
+}
+
+/* SECTIONS */
+section{
+  padding:120px 10%;
+}
+.section-title{
+  font-size:13px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:50px;
+  opacity:0.6;
+}
+p{
+  opacity:0.8;
+  line-height:1.6;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.hero h1{
+  font-size:60px;
+  line-height:1.1;
+}
+.hero-right{
+  font-size:120px;
+  font-weight:700;
+  opacity:0.05;
+  text-align:right;
+}
+
+/* ABOUT */
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+}
+
+/* PROJECT SLIDER */
+.projects-wrapper{
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:20px;
+}
+.projects-wrapper::-webkit-scrollbar{
+  height:6px;
+}
+.projects-wrapper::-webkit-scrollbar-track{
+  background:transparent;
+}
+.projects-wrapper::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+}
+.projects-wrapper::-webkit-scrollbar-thumb:hover{
+  background:rgba(255,255,255,0.4);
+}
+.projects-slider{
+  display:flex;
+  gap:30px;
+}
+.project-slide{
+  min-width:250px;
+  padding:40px;
+  background:#1a1a1a;
+  border-radius:10px;
+  scroll-snap-align:start;
+  cursor:pointer;
+  transition:0.4s;
+  text-align:center;
+}
+.project-slide:hover{
+  transform:scale(1.05);
+  background:#00ffc3;
+  color:black;
+}
+
+/* STAGE */
+.stage-container{
+  display:flex;
+  gap:40px;
+  margin-top:50px;
+}
+.stage-card{
+  flex:1;
+  padding:40px;
+  background:#1a1a1a;
+  cursor:pointer;
+  transition:0.4s;
+  border-radius:10px;
+}
+.stage-card:hover{
+  transform:translateY(-10px);
+  background:#00ffc3;
+  color:black;
+}
+
+/* VEILLE */
+.veille-item{
+  margin-bottom:40px;
+  padding:30px;
+  background:#1a1a1a;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.veille-item:hover{
+  transform:translateX(10px);
+  background:#00ffc3;
+  color:black;
+}
+
+/* CONTACT */
+.contact-info{
+  margin-top:20px;
+  font-size:18px;
+}
+.contact-info i{
+  margin-right:10px;
+  color:#00ffc3;
+}
+.contact-info a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+.contact-info a:hover{
+  color:#00ffc3;
+}
+
+.contact-icons{
+  margin-top:30px;
+}
+.contact-icons a{
+  margin-right:20px;
+  font-size:28px;
+  color:white;
+  transition:0.3s;
+}
+.contact-icons a:hover{
+  color:#00ffc3;
+}
+
+/* BOUTONS FIXES */
+.top-btn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#1a1a1a;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  text-decoration:none;
+  transition:0.3s;
+  border:1px solid #00ffc3;
+  z-index:9999;
+}
+.top-btn:hover{
+  background:#00ffc3;
+  color:black;
+}
+
+.cv-btn{
+  position:fixed;
+  bottom:30px;
+  left:30px;
+  background:#1a1a1a;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  text-decoration:none;
+  transition:0.3s;
+  border:1px solid #00ffc3;
+  z-index:9999;
+}
+.cv-btn:hover{
+  background:#00ffc3;
+  color:black;
+}
+
+/* ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-container,.grid-2,.stage-container{
+    grid-template-columns:1fr;
+    flex-direction:column;
+  }
+  .hero-right{
+    display:none;
+  }
+  .hero h1{
+    font-size:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="#" class="top-btn">↑ Haut</a>
+<a href="CV MOHAMED.pdf" class="cv-btn" target="_blank">📄 Mon CV</a>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid px-5">
+    <a class="navbar-brand" href="#">Mohamed Arbib</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stage">Stage</a></li>
+        <li class="nav-item"><a class="nav-link" href="#veille">Veille</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero fade">
+  <div class="hero-container">
+    <div>
+      <h1 id="typing"></h1>
+      <p>Développeur web — BTS SIO SLAM</p>
+    </div>
+    <div class="hero-right">DEV</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title fade">À propos</div>
+  <div class="grid-2">
+    <div class="stage-card fade" onclick="window.location.href='moi.html'">
+      <h3><i class="fa-solid fa-user me-2"></i>Moi</h3>
+      <p>Découvrez mon parcours, mes compétences et mes objectifs professionnels.</p>
+    </div>
+    <div class="stage-card fade" onclick="window.location.href='monBTS.html'">
+      <h3><i class="fa-solid fa-graduation-cap me-2"></i>Mon BTS</h3>
+      <p>Présentation du BTS SIO option SLAM et des compétences développées.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title fade">Projets</div>
+  <div class="projects-wrapper fade">
+    <div class="projects-slider">
+      <div class="project-slide" onclick="goToProject(1)">ISS</div>
+      <div class="project-slide" onclick="goToProject(2)">Weather App</div>
+      <div class="project-slide" onclick="goToProject(3)">Sio Shop</div>
+      <div class="project-slide" onclick="goToProject(4)">France Mobilier</div>
+    </div>
+  </div>
+</section>
+
+<section id="stage">
+  <div class="section-title fade">Stages</div>
+  <p class="fade">Dans le cadre du BTS SIO, deux stages en entreprise sont obligatoires.</p>
+  <div class="stage-container fade">
+    <div class="stage-card" onclick="window.location.href='stage1.html'">
+      <h3>Stage Garage EMA AUTO</h3>
+      <p>Du 26 mai au 20 juin 2025</p>
+    </div>
+    <div class="stage-card" onclick="window.location.href='stage2.html'">
+      <h3>Stage Chauffeur Privé CPI</h3>
+      <p>Du 10 novembre au 19 décembre 2025</p>
+    </div>
+  </div>
+</section>
+
+<section id="veille">
+  <div class="section-title fade">Veille Technologique</div>
+  <div class="veille-item fade" onclick="window.location.href='veille1.html'">
+    <h3>Logiciels Espions</h3>
+    <p>Étude des logiciels espions et de leur utilisation dans la cybersécurité et la surveillance numérique.</p>
+  </div>
+  <div class="veille-item fade" onclick="window.location.href='veille2.html'">
+    <h3>Voitures Autonomes</h3>
+    <p>Analyse des risques et des bonnes pratiques de sécurité dans les systèmes automobiles modernes.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title fade">Contact</div>
+  <p class="fade">Travaillons ensemble.</p>
+
+  <div class="contact-info fade">
+    <p><i class="fa-solid fa-envelope"></i> 
+      <a href="mailto:arbibmohamed00@gmail.com">arbibmohamed00@gmail.com</a>
+    </p>
+    <p><i class="fa-solid fa-phone"></i> 
+      <a href="tel:+33755227210">07 55 22 72 10</a>
+    </p>
+  </div>
+
+  <div class="contact-icons fade">
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const text="Bonjour, je suis Mohamed Arbib.";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,60);
+  }
+}
+typing();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{ threshold: 0.15 });
+
+document.querySelectorAll(".fade").forEach(el => {
+  observer.observe(el);
+});
+
+function goToProject(num){
+  window.location.href="projet"+num+".html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet 2 - Weather App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    line-height:1.7;
+}
+
+/* HEADER */
+header{
+    padding:25px 10%;
+    background:#111;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header a{
+    color:#00ffc3;
+    text-decoration:none;
+}
+
+/* SECTIONS */
+section{
+    padding:80px 10%;
+}
+
+h1{font-size:42px;margin-bottom:20px;}
+h2{color:#00ffc3;margin-bottom:20px;}
+
+p{opacity:0.9;margin-bottom:15px;}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:50px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* CODE */
+pre{
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+    overflow:auto;
+}
+
+code{color:#00ffc3;}
+
+/* TECHNO */
+.tech-container{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.tech{
+    text-align:center;
+}
+
+.tech img{
+    width:80px;
+    transition:0.3s;
+}
+
+.tech:hover img{
+    transform:scale(1.2);
+}
+
+/* SCREENSHOTS */
+.screens{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.screen{
+    max-width:420px;
+    text-align:center;
+}
+
+.screen img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    transition:0.4s;
+}
+
+.screen img:hover{
+    transform:scale(1.05);
+}
+
+.screen p{
+    margin-top:10px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* BUTTONS */
+.buttons{
+    text-align:center;
+    margin-top:50px;
+}
+
+.btn{
+    padding:15px 30px;
+    background:#00ffc3;
+    color:black;
+    text-decoration:none;
+    border-radius:40px;
+    margin:10px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00ffc3;
+}
+
+/* ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    h1{font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">← Retour au portfolio</a>
+</header>
+
+<section>
+
+<h1 class="fade">Projet 2 : Application météo avec géolocalisation</h1>
+
+<div class="card fade">
+<h2>🎯 Contexte et problématique</h2>
+<p>
+Ce projet a été développé dans le cadre de ma formation BTS SIO SLAM afin de répondre à une problématique simple :
+comment fournir à un utilisateur une information météo fiable, automatique et basée sur sa position réelle.
+</p>
+<p>
+L’objectif est donc de supprimer la saisie manuelle d’une ville et d’utiliser directement la géolocalisation du navigateur.
+</p>
+<p>
+Cela permet une expérience utilisateur plus fluide, moderne et automatisée.
+</p>
+</div>
+
+<div class="card fade">
+<h2>⚙️ Objectif du projet</h2>
+<ul>
+<li>📍 Récupérer automatiquement la position GPS</li>
+<li>🌦 Afficher la météo en temps réel</li>
+<li>💾 Stocker les données dans une base SQLite</li>
+<li>📊 Garder un historique des recherches</li>
+<li>📱 Proposer une interface simple et responsive</li>
+</ul>
+</div>
+
+<div class="card fade">
+<h2>🔁 Fonctionnement global (workflow)</h2>
+<p>
+Le fonctionnement de l’application peut être résumé en 5 étapes :
+</p>
+
+<ul>
+<li>1️⃣ L’utilisateur ouvre la page web</li>
+<li>2️⃣ Le navigateur demande l’autorisation GPS</li>
+<li>3️⃣ Les coordonnées sont récupérées</li>
+<li>4️⃣ Elles sont envoyées au serveur Node.js</li>
+<li>5️⃣ Une API météo retourne les données</li>
+</ul>
+
+<pre><code>
+navigator.geolocation.getCurrentPosition(position => {
+  let lat = position.coords.latitude;
+  let long = position.coords.longitude;
+});
+</code></pre>
+</div>
+
+<div class="card fade">
+<h2>🧠 Architecture technique</h2>
+
+<p>
+Le projet est structuré en architecture client / serveur :
+</p>
+
+<ul>
+<li>🖥 Frontend : interface utilisateur (HTML / CSS / JS)</li>
+<li>⚙️ Backend : serveur Node.js avec Express</li>
+<li>🗄 Base de données : SQLite pour l’historique</li>
+<li>🌐 API externe : récupération météo en temps réel</li>
+</ul>
+
+<p>
+Ce découpage permet une meilleure organisation du code et facilite la maintenance.
+</p>
+</div>
+
+<div class="card fade">
+<h2>💻 Partie backend (Node.js)</h2>
+
+<p>
+Le serveur a pour rôle de recevoir les données et de les enregistrer.
+</p>
+
+<pre><code>
+app.post('/api', (request, response)=>{
+    const data = request.body;
+
+    inserer(data.latitude, data.longitude, data.mood);
+
+    response.send("Données enregistrées");
+});
+</code></pre>
+
+<p>
+Cette partie permet aussi de structurer une API REST simple.
+</p>
+</div>
+
+<div class="card fade">
+<h2>🌦 Rôle des API externes</h2>
+
+<p>
+Une API météo est utilisée pour récupérer les conditions climatiques.
+Cela permet d’avoir des données fiables sans les gérer soi-même.
+</p>
+
+<p>
+Les données récupérées sont :
+</p>
+
+<ul>
+<li>🌡 Température</li>
+<li>🌧 Conditions météo</li>
+<li>🌬 Vent</li>
+<li>📍 Localisation</li>
+</ul>
+</div>
+
+<div class="card fade">
+<h2>🛠 Technologies utilisées</h2>
+
+<div class="tech-container">
+
+<div class="tech">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+<p>HTML</p>
+</div>
+
+<div class="tech">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+<p>CSS</p>
+</div>
+
+<div class="tech">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+<p>JavaScript</p>
+</div>
+
+<div class="tech">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg">
+<p>Node.js</p>
+</div>
+
+<div class="tech">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg">
+<p>SQLite</p>
+</div>
+
+</div>
+</div>
+
+<div class="card fade">
+<h2>🖼 Résultat du projet</h2>
+
+<p style="text-align:center;">
+Interface permettant d’afficher la météo automatiquement selon la position de l’utilisateur
+</p>
+
+<div class="screens">
+
+<div class="screen">
+<img src="images/accueilWeatherApp.png">
+<p>📍 Détection automatique de la position et affichage météo</p>
+</div>
+
+<div class="screen">
+<img src="images/historiqueWeatherApp.png">
+<p>📊 Historique des données enregistrées en base</p>
+</div>
+
+</div>
+</div>
+
+<div class="card fade">
+<h2>🏁 Conclusion</h2>
+
+<p>
+Ce projet m’a permis de comprendre concrètement le fonctionnement des API, la communication client/serveur,
+ainsi que la gestion de données dynamiques en temps réel.
+</p>
+
+<p>
+Il m’a également permis de renforcer mes compétences en JavaScript et en développement backend Node.js,
+tout en découvrant l’architecture d’une application web complète.
+</p>
+
+<p>
+C’est un projet formateur car il reproduit un cas réel d’application utilisée par des utilisateurs finaux.
+</p>
+</div>
+
+<div class="buttons">
+<a href="#" class="btn">⬆ Revenir en haut</a>
+<a href="index.html" class="btn">🔙 Retour portfolio</a>
+</div>
+
+</section>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>

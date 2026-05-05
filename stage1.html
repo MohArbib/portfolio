@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 1 - EMA AUTO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  line-height:1.7;
+}
+
+/* HEADER */
+header{
+  padding:20px 10%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+header a{
+  color:#00ffc3;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* SECTION */
+section{
+  padding:80px 10%;
+}
+
+/* TITRES */
+h1{
+  font-size:44px;
+  margin-bottom:20px;
+}
+
+h2{
+  color:#00ffc3;
+  margin-bottom:30px;
+  font-size:28px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  padding:40px;
+  border-radius:20px;
+  margin-bottom:40px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* BLOCK */
+.block{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+  margin-bottom:70px;
+}
+
+/* IMAGE */
+.img-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.img-box img{
+  width:280px;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:15px;
+  display:flex;
+  gap:10px;
+}
+
+.buttons button{
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#00ffc3;
+  color:black;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.buttons button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 10px #00ffc3;
+}
+
+/* TEXT */
+.text{
+  background:rgba(255,255,255,0.08);
+  padding:30px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 10px;
+  background:#00ffc3;
+  color:black;
+  font-size:12px;
+  border-radius:20px;
+  font-weight:700;
+}
+
+/* BTN */
+.btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:15px 30px;
+  background:#00ffc3;
+  color:black;
+  text-decoration:none;
+  border-radius:50px;
+  font-weight:700;
+}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:10px;
+  cursor:zoom-in;
+  transition:transform 0.1s;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .block{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← Retour portfolio</a>
+</header>
+
+<section>
+
+<h1>Stage de 1ère année – EMA AUTO</h1>
+
+<div class="card">
+  <h2>Contexte du stage</h2>
+  <p>
+    J’ai réalisé mon stage au sein du garage EMA AUTO dans le cadre du BTS SIO SLAM.
+    L’objectif était de créer un site vitrine moderne.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Objectifs</h2>
+  <ul>
+    <li>Créer un site vitrine professionnel</li>
+    <li>Améliorer la visibilité en ligne</li>
+    <li>Faciliter le contact client</li>
+    <li>Appliquer HTML / CSS</li>
+  </ul>
+</div>
+
+</section>
+
+<section>
+
+<h2>Développement du projet</h2>
+
+<!-- ACCUEIL -->
+<div class="block">
+
+  <div class="img-box">
+    <img src="images/screenAccueilGarage.jpeg">
+
+    <div class="buttons">
+      <button onclick="openImage('images/screenAccueilGarage.jpeg')">Site</button>
+      <button onclick="openImage('images/codeAccueilGarage.png')">Code</button>
+    </div>
+  </div>
+
+  <div class="text">
+    <h3>Page d’accueil</h3>
+    <p>Présentation du garage et de ses services.</p>
+    <span class="badge">Voir site / code</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="block">
+
+  <div class="img-box">
+    <img src="images/screenContactGarage.jpeg">
+
+    <div class="buttons">
+      <button onclick="openImage('images/screenContactGarage.jpeg')">Site</button>
+      <button onclick="openImage('images/codeContactGarage.png')">Code</button>
+    </div>
+  </div>
+
+  <div class="text">
+    <h3>Page contact</h3>
+    <p>Coordonnées et informations du garage.</p>
+    <span class="badge">Voir site / code</span>
+  </div>
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+  <h2>Compétences acquises</h2>
+  <ul>
+    <li>HTML / CSS</li>
+    <li>UX design</li>
+    <li>Responsive design</li>
+  </ul>
+</div>
+
+<a class="btn" href="Rapport_Stage_SIO1_2025_ARBIB_Mohamed.pdf">
+📄 Voir le rapport
+</a>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg">
+</div>
+
+<script>
+
+let scale = 1;
+
+function openImage(src){
+  const img = document.getElementById("lightboxImg");
+
+  img.src = src;
+  document.getElementById("lightbox").style.display = "flex";
+
+  scale = 1;
+  img.style.transform = "scale(1)";
+  img.style.transformOrigin = "center center";
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").style.display = "none";
+}
+
+const img = document.getElementById("lightboxImg");
+
+img.addEventListener("wheel", function(e){
+  e.preventDefault();
+
+  const rect = img.getBoundingClientRect();
+
+  const x = (e.clientX - rect.left) / rect.width * 100;
+  const y = (e.clientY - rect.top) / rect.height * 100;
+
+  img.style.transformOrigin = `${x}% ${y}%`;
+
+  scale += e.deltaY * -0.001;
+  scale = Math.min(Math.max(1, scale), 5);
+
+  img.style.transform = `scale(${scale})`;
+});
+
+</script>
+
+</body>
+</html>

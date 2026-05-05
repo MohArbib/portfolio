@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet 1 - Localisation ISS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    line-height:1.7;
+    scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+    padding:25px 10%;
+    background:#111;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header a{
+    color:#00ffc3;
+    text-decoration:none;
+    font-weight:500;
+}
+
+/* SECTION */
+section{
+    padding:80px 10%;
+}
+
+/* TITRE GÉANT */
+h1{
+    font-size:56px;
+    text-align:center;
+    margin-bottom:50px;
+    color:#00ffc3;
+    text-shadow:0 0 20px rgba(0,255,195,0.4);
+}
+
+h2{
+    color:#00ffc3;
+    margin-bottom:30px;
+}
+
+p{
+    opacity:0.9;
+    margin-bottom:20px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:60px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* CODE */
+pre{
+    background:#111;
+    padding:25px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+code{
+    color:#00ffc3;
+}
+
+/* TECH */
+.tech-container{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.tech{
+    text-align:center;
+}
+
+.tech img{
+    width:90px;
+    height:90px;
+    margin-bottom:15px;
+    transition:0.4s;
+}
+
+.tech:hover img{
+    transform:scale(1.15);
+    filter:drop-shadow(0 0 15px #00ffc3);
+}
+
+/* LIVE DEMO */
+.live-demo{
+    width:100%;
+    height:650px;
+    border:none;
+    border-radius:20px;
+    margin-top:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* BUTTONS */
+.buttons{
+    text-align:center;
+    margin-top:60px;
+}
+
+.btn{
+    display:inline-block;
+    margin:15px;
+    padding:15px 35px;
+    background:#00ffc3;
+    color:black;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:50px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00ffc3;
+}
+
+/* ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    h1{font-size:38px;}
+    .live-demo{height:420px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">← Retour au portfolio</a>
+</header>
+
+<section>
+
+<!-- TITRE GÉANT -->
+<h1 class="fade">PROJET 1 : LOCALISATION EN TEMPS RÉEL DE L’ISS</h1>
+
+<div class="card fade">
+    <h2>🎯 Présentation du projet</h2>
+
+    <p>
+        Ce projet a été réalisé dans le cadre de ma formation BTS SIO option SLAM.
+        Il a pour objectif de travailler sur la récupération de données externes
+        et leur affichage en temps réel sur une interface web interactive.
+    </p>
+
+    <p>
+        L’idée principale est de suivre la Station Spatiale Internationale (ISS)
+        en direct, en affichant sa position exacte sur une carte dynamique.
+    </p>
+
+    <p>
+        Ce projet m’a permis de comprendre comment une application web peut
+        exploiter une API externe et traiter des données en continu.
+    </p>
+</div>
+
+<div class="card fade">
+    <h2>⚙️ Fonctionnement global</h2>
+
+    <p>
+        Le projet repose sur une architecture simple en 3 étapes :
+    </p>
+
+    <ul>
+        <li>📡 Récupération des données via une API REST</li>
+        <li>⚙️ Traitement des données en JavaScript</li>
+        <li>🗺️ Affichage sur une carte interactive Leaflet.js</li>
+    </ul>
+
+    <p>
+        Les données récupérées contiennent :
+        latitude, longitude, vitesse et altitude de l’ISS.
+    </p>
+
+<pre><code>
+async function getISS(){
+  const response = await fetch(
+  "https://api.wheretheiss.at/v1/satellites/25544");
+  const data = await response.json();
+
+  console.log(data);
+}
+</code></pre>
+</div>
+
+<div class="card fade">
+    <h2>🛰️ Mise à jour en temps réel</h2>
+
+    <p>
+        Les données sont actualisées régulièrement afin de simuler un suivi en direct.
+        Le marqueur sur la carte se déplace automatiquement selon les nouvelles coordonnées.
+    </p>
+
+    <p>
+        Cela permet de visualiser en temps réel le déplacement de la station spatiale
+        autour de la Terre.
+    </p>
+
+<pre><code>
+marker.setLatLng([data.latitude, data.longitude]);
+map.setView([data.latitude, data.longitude]);
+</code></pre>
+</div>
+
+<div class="card fade">
+    <h2>📡 API utilisée</h2>
+
+    <p>
+        J’ai utilisé une API publique :
+        <b>Where The ISS At</b>.
+    </p>
+
+    <p>
+        Cette API fournit des données GPS précises sur la position actuelle
+        de la station spatiale internationale.
+    </p>
+
+    <p>
+        Elle fonctionne sans clé API, ce qui facilite son intégration dans un projet étudiant.
+    </p>
+</div>
+
+<div class="card fade">
+    <h2>⚠️ Problèmes rencontrés</h2>
+
+    <ul>
+        <li>Gestion des requêtes asynchrones (fetch)</li>
+        <li>Synchronisation entre carte et données API</li>
+        <li>Compréhension du système de coordonnées GPS</li>
+    </ul>
+
+    <p>
+        Ces problèmes ont été résolus en testant progressivement chaque partie du code
+        et en utilisant la documentation Leaflet.
+    </p>
+</div>
+
+<div class="card fade">
+    <h2>🚀 Améliorations possibles</h2>
+
+    <ul>
+        <li>Ajouter une trajectoire de l’ISS</li>
+        <li>Afficher les pays survolés</li>
+        <li>Ajouter un mode historique</li>
+        <li>Améliorer le design mobile</li>
+    </ul>
+
+    <p>
+        Ces améliorations permettraient de rendre le projet encore plus interactif
+        et plus proche d’une application professionnelle.
+    </p>
+</div>
+
+<div class="card fade">
+    <h2>🛠 Technologies utilisées</h2>
+
+    <div class="tech-container">
+
+        <div class="tech">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+            <span>HTML5</span>
+        </div>
+
+        <div class="tech">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+            <span>CSS3</span>
+        </div>
+
+        <div class="tech">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+            <span>JavaScript</span>
+        </div>
+
+    </div>
+</div>
+
+<div class="card fade">
+    <h2>🚀 Résultat en temps réel</h2>
+
+    <p>
+        Voici le rendu final du projet avec la carte interactive
+        affichant la position actuelle de l’ISS :
+    </p>
+
+    <iframe src="projets/js-iss2/index.html" class="live-demo"></iframe>
+</div>
+
+<div class="card fade">
+    <h2>📊 Apports personnels</h2>
+
+    <ul>
+        <li>Compréhension des API REST</li>
+        <li>Manipulation de données JSON</li>
+        <li>Travail sur des données en temps réel</li>
+        <li>Utilisation d’une librairie cartographique</li>
+        <li>Amélioration de mes compétences en JavaScript</li>
+    </ul>
+</div>
+
+<div class="buttons">
+    <a href="#" class="btn">⬆ Revenir en haut</a>
+    <a href="index.html" class="btn">🔙 Portfolio</a>
+</div>
+
+</section>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+        }
+    });
+});
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
